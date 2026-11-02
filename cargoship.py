@@ -34,10 +34,10 @@ class Ship(pygame.sprite.Sprite):
             self.rect.x = 0
         if self.rect.y<0:
             self.rect.y = 0
-        if self.rect.right>640:
-            self.rect.right = 640
-        if self.rect.bottom>640:
-            self.rect.bottom = 640
+        if self.rect.right>1000:
+            self.rect.right = 1000
+        if self.rect.bottom>700:
+            self.rect.bottom = 700
             
     def draw(self, screen):
         screen.blit(self.image, (self.rect))
