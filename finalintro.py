@@ -2,7 +2,7 @@ import pygame
 from cargoship import Ship
 from fgbackground import create_background
 
-screen = pygame.display.set_mode((1000,700))
+screen = pygame.display.set_mode((960,540))
 
 running = True
 
