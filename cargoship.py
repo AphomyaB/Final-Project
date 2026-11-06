@@ -11,9 +11,9 @@ class Ship(pygame.sprite.Sprite):
     def __init__(self, x,y):
         super().__init__()
         
-        tilemap = pygame.image.load("Raumschiff.png")
-        raw_image = tilemap.subsurface((0, 290, 230, 145))
-        self.image = pygame.transform.smoothscale(raw_image, (150, 75))
+        tilemap = pygame.image.load("Ship4.png")
+        raw_image = tilemap.subsurface((0, 0, 98, 49))
+        self.image = pygame.transform.smoothscale(raw_image, (100, 75))
         self.rect = self.image.get_rect()
         self.rect.center = (x,y)
         self.vx = 0
