@@ -22,7 +22,7 @@ class Astronaut(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.x = x
         self.rect.y = y
-        self.ground_y = 400
+        self.ground_y = 430
         
         
         
