@@ -16,13 +16,14 @@ class Astronaut(pygame.sprite.Sprite):
         self.is_jumping = False
         self.gravity = 0.5
         self.vel_y = 0
-        self.jump_strength = -10
+        self.jump_strength = -12
         self.load_animations()
         self.image = self.animations[self.state][0]
         self.rect = self.image.get_rect()
         self.rect.x = x
         self.rect.y = y
         self.ground_y = 430
+        self.foot_pad = 15
         
         
         
@@ -48,7 +49,7 @@ class Astronaut(pygame.sprite.Sprite):
             self.state = new_state
             self.current_frame = 0
 
-    def update(self):
+    def update(self, tile_group):
         frames = self.animations[self.state]
         self.current_frame += self.animation_speed
         if self.current_frame >= len(frames):
@@ -63,7 +64,7 @@ class Astronaut(pygame.sprite.Sprite):
             self.set_state('JUMP')
             self.is_jumping = True
             self.vel_y = self.jump_strength
-            self.rect.y -= 3
+            self.rect.y -= 5
         elif keys[pygame.K_RIGHT]:
             self.set_state('RUN')
             self.rect.x += 3
@@ -74,15 +75,28 @@ class Astronaut(pygame.sprite.Sprite):
             self.facing_right = False
         else:
             self.set_state('IDLE')
-
+        
+        prev_feet = self.rect.bottom - self.foot_pad
+        
         self.vel_y +=self.gravity
         self.rect.y += self.vel_y
         
+        on_ground = False
+        feet = self.rect.bottom - self.foot_pad
+        if self.vel_y >= 0:
+            for tile in tile_group:
+                over_tile = self.rect.right> tile.rect.left + 8 and self.rect.left < tile.rect.right - 8
+                if over_tile and prev_feet <= tile.rect.top <= feet:
+                    self.rect.bottom = tile.rect.top + self.foot_pad
+                    self.vel_y = 0
+                    self.is_jumping = False
+                    on_ground = True
+                    break
+        if not on_ground:
+            self.is_jumping = True
+        
 
-        if self.rect.y >= self.ground_y:
-            self.rect.y = self.ground_y
-            self.vel_y = 0
-            self.is_jumping = False
+
             
             
         if self.rect.x<0:
