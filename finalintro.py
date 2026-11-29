@@ -1,6 +1,7 @@
 import pygame
 from fgbackground import create_background
 from character import *
+from items import Capsule, Drone
 
 screen = pygame.display.set_mode((960,540))
 
