@@ -16,7 +16,7 @@ def add_scores(score, scores):
     scores.append(score)
     scores.sort(reverse=True)
     scores = scores[:5]
-    f = open ("highscores.txt", "w")
+    f = open ("highscore.txt", "w")
     for s in scores:
         f.write(str(s) + "\n")
     f.close()

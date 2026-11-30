@@ -16,6 +16,8 @@ clock = pygame.time.Clock()
 mybigfont = pygame.font.Font("Pixel Game.otf", 117)
 text1 = mybigfont.render("Lunar Delivery", True, (228, 214, 162))
 mysmallfont = pygame.font.Font("Pixel Game Extrude.otf", 114)
+mybrownactuallysmallfont = pygame.font.Font("Pixel Game Extrude.otf", 30)
+
 myactuallysmallfont = pygame.font.Font("Pixel Game.otf", 70)
 
 text2 = mysmallfont.render("Lunar Delivery", True, (76, 73, 63))
@@ -70,7 +72,9 @@ while running:
     screen.blit(text1, text1_rect)
     draw_scores (scores, 300)
     start = display_font.render("Press Space to start", True, (255,255,255))
-    screen.blit(start, start.get_rect(center =(480, 505)))
+    startbrown = mybrownactuallysmallfont.render("Press Space to start", True, (76, 73, 63))
+    screen.blit(startbrown, start.get_rect(center = (480, 480)))    
+    screen.blit(start, start.get_rect(center = (480, 480)))
     pygame.display.flip()
 
 #game
@@ -96,6 +100,7 @@ while running:
     else:
         mc.update(tile_group)
         drones.update()
+        
         oxygen -= 0.05
         
         if not carrying:

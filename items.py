@@ -2,12 +2,12 @@ import pygame
 
 
 class Capsule(pygame.sprite.Sprite):
-    def __init__(self, x, y):
+    def __init__(self, centerx, bottom):
         super().__init__()
         self.image = pygame.image.load("hole2.png").convert_alpha()
         self.rect = self.image.get_rect()
-        self.rect.x = x
-        self.rect.y = y
+        self.rect.centerx = centerx
+        self.rect.bottom = bottom
         
 class Drone(pygame.sprite.Sprite):
     def __init__(self, x, y, left, right):
@@ -44,7 +44,7 @@ class Chest(pygame.sprite.Sprite):
         self.image = pygame.image.load("chest.png").convert_alpha()
         self.rect = self.image.get_rect()
         self.rect.centerx = centerx
-        self.rect.bottom = bottom
+        self.rect.bottom = bottom + 32
         self.done = False
     
     def deliver(self):
@@ -58,4 +58,4 @@ class OxygenTank(pygame.sprite.Sprite):
         self.image = pygame.transform.scale(image, (50,50))
         self.rect = self.image.get_rect()
         self.rect.centerx = centerx
-        self.rect.bottom = bottom
+        self.rect.bottom = bottom + 12
