@@ -16,13 +16,15 @@ clock = pygame.time.Clock()
 mybigfont = pygame.font.Font("Pixel Game.otf", 117)
 text1 = mybigfont.render("Lunar Delivery", True, (228, 214, 162))
 mysmallfont = pygame.font.Font("Pixel Game Extrude.otf", 114)
+myactuallysmallfont = pygame.font.Font("Pixel Game.otf", 70)
+
 text2 = mysmallfont.render("Lunar Delivery", True, (76, 73, 63))
 text1_rect = text1.get_rect()
 text1_rect.center = (480,190)
 text2_rect = text2.get_rect()
 text2_rect.center = (480,180)
 text3 = mybigfont.render("Game Over :( ", True, (255,255,255))
-text4 = mysmallfont.render("Press Spacebar to exit!", True, (255,255,255))
+text4 = myactuallysmallfont.render("Press Spacebar to exit!", True, (255,255,255))
 text5 = mybigfont.render("You win! ", True, (255,255,255))
 text3_rect = text3.get_rect()
 text3_rect.center = (480, 130)
@@ -93,7 +95,7 @@ while running:
         screen.blit(text4, text4_rect)
     else:
         mc.update(tile_group)
-        drones.update
+        drones.update()
         oxygen -= 0.05
         
         if not carrying:
@@ -120,18 +122,18 @@ while running:
             
         if oxygen <=0:
             game_over = True
-            scores = add_score(score, scores)
+            scores = add_scores(score, scores)
         elif delivered == len(chests):
             score += 200 + int(oxygen)
             level += 1
             if level > NUM_LEVELS:
                 won = True
-                scores = add_score(score, scores)
+                scores = add_scores(score, scores)
             else:
                 background, tile_group, capsules, chests, o2_tanks, drones, = load_level(level, mc)
                 carrying = False
                 delivered = 0
-                oxygen = (100, oxygen +30)
+                oxygen = min(100, oxygen +30)
         
         chests.draw(screen)
         capsules.draw(screen)
@@ -140,16 +142,16 @@ while running:
         screen.blit(mc.image, mc.rect)
         
         #info bar
-        pygame.draw.rect(screen, (0,0,0))
+        pygame.draw.rect(screen, (0,0,0),(10,10, 204, 20))
         pygame.draw.rect(screen, (90, 200, 255), (12,12, int(2*max(oxygen, 0)), 16))
         if len(scores)>0:
             best = scores[0]
         else:
             best = 0
-        score_text = display_font.render("Score" + str(score), True, (255, 255, 255))
-        best_text = display_font.render("Best" + str(best), True, (255, 255, 255))
-        level_text = display_font.render("Level" + str(level), True, (255, 255, 255))
-        chest_text = display_font.render("Chests" + str(delivered) + "/" + str(len(chests)), True, (255, 255, 255))
+        score_text = display_font.render("Score " + str(score), True, (255, 255, 255))
+        best_text = display_font.render("Best " + str(best), True, (255, 255, 255))
+        level_text = display_font.render("Level " + str(level), True, (255, 255, 255))
+        chest_text = display_font.render("Chests " + str(delivered) + "/" + str(len(chests)), True, (255, 255, 255))
         screen.blit(score_text, (10, 36))
         screen.blit(best_text, (10, 62))
         screen.blit(level_text, (740, 10))

@@ -16,7 +16,7 @@ class Astronaut(pygame.sprite.Sprite):
         self.is_jumping = False
         self.gravity = 0.5
         self.vel_y = 0
-        self.jump_strength = -12
+        self.jump_strength = -12.5
         self.load_animations()
         self.image = self.animations[self.state][0]
         self.rect = self.image.get_rect()

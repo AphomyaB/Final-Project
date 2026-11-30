@@ -29,7 +29,7 @@ class Drone(pygame.sprite.Sprite):
     def update(self):
         self.rect.x += self.speed
         if self.rect.x<self.left or self.rect.right > self.right:
-            self,speed = -self.speed
+            self.speed = -self.speed
             
         self.current_frame += 0.15
         if self.current_frame >= len(self.frames):
