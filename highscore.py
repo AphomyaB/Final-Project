@@ -1,5 +1,5 @@
 
-def load_high_score():
+def load_scores():
     scores = []
     try:
         f = open("highscore.txt", "r")
