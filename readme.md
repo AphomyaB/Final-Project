@@ -10,13 +10,20 @@ Game Controls:
 * Collect O2 Tanks and Capsules by standing near them
 
 Code Achievements:
-* Keyboard Key: Arrow Key and Spacebar Controls
-* Sound Blaster: Sound effects for getting hit and getting Oxygen
+* Keyboard King: Arrow Key and Spacebar Controls
 * Level Up: Multiple Levels
+* Tiler: Floor Platforms
 * Healthy Eater: O2 Tanks add more Oxygen
 * Point-r-Us: Points Tracking on Upper Left corner
 * Overachiever: High Score tracker on main page
 * Physical: Gravity
-* Terminator: Drones move across certain areas
-* Textual: Title Screen and Game Statistics
+* Textual: Game Statistics
+* Shifting Screen: Game Over Screen and Instructions
+* Tick Tock: Time affects the Oxygen Level
+* Fancy Font: Pixel Game FOnt
+* The Walls are Hard: Collisions with platforms
+* Muzak: Looping Background Music
+* Great Graphics: Astronaut is animated, changes between run, jump, and flips directions
+* Looking Weak: Astronaut flickers red when hit
+
  

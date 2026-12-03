@@ -11,7 +11,9 @@ running = True
 
 pygame.init()
 clock = pygame.time.Clock()
-
+pygame.mixer.music.load("Space Main Theme.mp3")
+pygame.mixer.music.set_volume(0.4)
+pygame.mixer.music.play(-1)
 
 mybigfont = pygame.font.Font("Pixel Game.otf", 117)
 text1 = mybigfont.render("Lunar Delivery", True, (228, 214, 162))
@@ -71,11 +73,54 @@ while running:
     screen.blit(text2, text2_rect)
     screen.blit(text1, text1_rect)
     draw_scores (scores, 300)
-    start = display_font.render("Press Space to start", True, (255,255,255))
-    startbrown = mybrownactuallysmallfont.render("Press Space to start", True, (76, 73, 63))
+    start = display_font.render("Press Space for instructions", True, (255,255,255))
+    startbrown = mybrownactuallysmallfont.render("Press Space for instructions", True, (76, 73, 63))
     screen.blit(startbrown, start.get_rect(center = (480, 480)))    
     screen.blit(start, start.get_rect(center = (480, 480)))
     pygame.display.flip()
+
+shade = pygame.Surface((960,540))
+shade.set_alpha(170)
+shade.fill((0,0,0))
+
+instructions = [
+    "How to play",
+    "Left/Right Arrows: Move",
+    "Space or Up Arrow: Jump",
+    "Grab the floating rock capsules and carry it to the chests",
+    "You can only carry one at a time",
+    "Fill every chest to clear the level",
+    "Oxygen tanks refill your oxygen",
+    "Drones drain oxygen, so avoid them",
+    "If your oxygen hits 0, its GAME OVER"
+]
+#instructions
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            running = False
+        
+    screen.blit(background, (0,0))
+    screen.blit(shade, (0,0))
+    
+    for i in range(len(instructions)):
+        if i == 0:
+            color = (228,214,162)
+        else:
+            color = (255,255,255)
+        
+        line = display_font.render(instructions[i], True, color)
+        screen.blit(line, line.get_rect(center = (480, 70 + i * 40)))
+        
+    start = display_font.render("Press Space to start!", True, (228, 214, 162))
+    screen.blit(start, start.get_rect(center = (480,490)))
+    
+    pygame.display.flip()
+
+
 
 #game
 running = True
@@ -144,7 +189,12 @@ while running:
         capsules.draw(screen)
         o2_tanks.draw(screen)
         drones.draw(screen)
-        screen.blit(mc.image, mc.rect)
+        if hit_timer > 0 and (hit_timer//5) % 2 == 0:
+            hurt_image = mc.image.copy()
+            hurt_image.fill((255, 80, 80), special_flags = pygame.BLEND_RGB_MULT)
+            screen.blit(hurt_image, mc.rect)
+        else:
+            screen.blit(mc.image, mc.rect)
         
         #info bar
         pygame.draw.rect(screen, (0,0,0),(10,10, 204, 20))
