@@ -8,6 +8,7 @@ Game Controls:
 * Arrow Keys to Navigate!
 * Space bar to Jump!
 * Collect O2 Tanks and Capsules by standing near them
+** RUN THE FINALINTRO.py FILE **
 
 Code Achievements:
 * Keyboard King: Arrow Key and Spacebar Controls
